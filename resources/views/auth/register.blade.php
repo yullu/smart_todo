@@ -26,16 +26,29 @@
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label>Password</label>
-                                <input type="password" name="password" class="form-control">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="password" class="form-control" name="password">
+                                    <span class="input-group-text" onclick="togglePassword('password', 'toggleIcon1')" style="cursor: pointer;">
+                                        <i class="bi bi-eye" id="toggleIcon1"></i>
+                                    </span>
+                                </div>
+
                                 @error('password')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="text-danger small">{{ $message }}</span>
                                 @enderror
                             </div>
+
                             <div class="mb-3">
-                                <label>Confirm Password</label>
-                                <input type="password" name="password_confirmation" class="form-control">
+                                <label for="password_confirmation" class="form-label">Confirm Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="password_confirmation" class="form-control" name="password_confirmation">
+                                    <span class="input-group-text" onclick="togglePassword('password_confirmation', 'toggleIcon2')" style="cursor: pointer;">
+                                        <i class="bi bi-eye" id="toggleIcon2"></i>
+                                    </span>
+                                </div>
                             </div>
+
                             <div class="mb-3">
                                 <button class="btn btn-success"><i class="bi bi-box-arrow-in-right"></i> Register</button>
                             </div>
@@ -49,3 +62,19 @@
 
     </div>
 @endsection
+<script>
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        }
+    }
+</script>
